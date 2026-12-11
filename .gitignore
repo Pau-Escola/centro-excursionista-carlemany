@@ -1,0 +1,12 @@
+/clases/
+/out/
+/build/
+*.class
+*.jar
+/cec-datos.txt
+/ensayo-*.txt
+/grabacion-*.txt
+*.lock
+.DS_Store
+.idea/
+*.iml

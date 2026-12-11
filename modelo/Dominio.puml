@@ -1,0 +1,39 @@
+@startuml
+hide empty members
+skinparam classAttributeIconSize 0
+class Montana {
+  +nombre() : String
+}
+class Expedicion {
+  -confirmada : boolean
+  ~inscribir(persona : Expedicionario) : void
+  ~participantes() : Collection<Participacion>
+  ~confirmar() : int
+  ~registrarCima(idPersona : String, alcanzada : boolean) : void
+}
+class Participacion {
+  -resultado : Resultado
+  ~persona() : Expedicionario
+  ~registrarCima(alcanzada : boolean) : void
+}
+abstract class Expedicionario {
+  -id : String
+  -nombre : String
+  {abstract} ~rol() : Rol
+}
+class Alpinista {
+  ~rol() : Rol
+}
+class Medico {
+  ~rol() : Rol
+}
+Expedicion "0..*" --> "1" Montana : destino
+Expedicion "1" *--> "0..*" Participacion : inscripciones
+Participacion "0..*" --> "1" Expedicionario : persona
+Alpinista --|> Expedicionario
+Medico --|> Expedicionario
+note bottom of Expedicion
+  Una persona aparece como máximo una vez por salida.
+  confirmada implica al menos un alpinista y un médico.
+end note
+@enduml
