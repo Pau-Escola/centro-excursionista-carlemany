@@ -32,6 +32,8 @@ Usa un nombre de archivo nuevo para cada ensayo desde cero. Vuelve a abrir el mi
 
 ## Recorrido en directo
 
+El [guion del vídeo 1 para Pau y Jonatan](docs/guion-video-1.md) reparte los turnos, las órdenes de la demo y la explicación del UML y del código.
+
 Escribe una orden por línea. Los datos son ficticios: E01 y E02 son dos salidas al Comapedrosa. A01 es Laia Rius, M01 es Nil Soler y A02 es Ona Vidal. Estas fichas vienen precargadas para concentrar la defensa en cuatro funciones.
 
 | Orden | Qué observar |
