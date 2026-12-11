@@ -1,3 +1,3 @@
 package cec;
 
-record Montana(String nombre) { }
+record Montana(String id, String nombre) { }

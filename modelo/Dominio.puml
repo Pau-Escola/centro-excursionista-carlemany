@@ -1,35 +1,72 @@
 @startuml
 hide empty members
 skinparam classAttributeIconSize 0
-class Montana {
-  +nombre() : String
+package "Consola" {
+  class Main {
+    +main(args : String[]) : void
+  }
+  class Archivo {
+    ~ejecutar(orden : String) : String
+  }
 }
-class Expedicion {
-  -confirmada : boolean
-  ~inscribir(persona : Expedicionario) : void
-  ~participantes() : Collection<Participacion>
-  ~confirmar() : int
-  ~registrarCima(idPersona : String, alcanzada : boolean) : void
+package "Dominio" {
+  class Centro {
+    ~cimas(montana : Montana) : List<Expedicionario>
+    ~historial(persona : Expedicionario) : List<Expedicion>
+  }
+  class Montana <<record>> {
+    -id : String
+    -nombre : String
+  }
+  class Expedicion {
+    -id : String
+    -confirmada : boolean
+    ~inscribir(persona : Expedicionario) : void
+    ~participa(persona : Expedicionario) : boolean
+    ~participantes() : Collection<Participacion>
+    ~confirmar() : int
+    ~registrarCima(idPersona : String, alcanzada : boolean) : void
+  }
+  class Participacion {
+    -resultado : Resultado
+    ~persona() : Expedicionario
+    ~registrarCima(alcanzada : boolean) : void
+  }
+  abstract class Expedicionario {
+    -id : String
+    -nombre : String
+    {abstract} ~rol() : Rol
+    {abstract} ~puedeHacerCima() : boolean
+  }
+  class Alpinista {
+    ~rol() : Rol
+    ~puedeHacerCima() : boolean
+  }
+  class Medico {
+    ~rol() : Rol
+    ~puedeHacerCima() : boolean
+  }
+  enum Rol <<enumeration>> {
+    ALPINISTA
+    MEDICO
+  }
+  enum Resultado <<enumeration>> {
+    PENDIENTE
+    CIMA
+    SIN_CIMA
+    NO_APLICA
+  }
 }
-class Participacion {
-  -resultado : Resultado
-  ~persona() : Expedicionario
-  ~registrarCima(alcanzada : boolean) : void
-}
-abstract class Expedicionario {
-  -id : String
-  -nombre : String
-  {abstract} ~rol() : Rol
-}
-class Alpinista {
-  ~rol() : Rol
-}
-class Medico {
-  ~rol() : Rol
-}
+Main ..> Archivo
+Archivo --> "1" Centro : centro
+Centro --> "1..*" Montana : montanas
+Centro --> "0..*" Expedicionario : personas
+Centro *--> "0..*" Expedicion : salidas
 Expedicion "0..*" --> "1" Montana : destino
 Expedicion "1" *--> "0..*" Participacion : inscripciones
 Participacion "0..*" --> "1" Expedicionario : persona
+Participacion ..> Resultado
+Expedicionario ..> Rol
 Alpinista --|> Expedicionario
 Medico --|> Expedicionario
 note bottom of Expedicion

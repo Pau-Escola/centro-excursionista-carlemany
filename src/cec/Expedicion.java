@@ -21,10 +21,11 @@ final class Expedicion {
     Montana montana() { return montana; }
     boolean confirmada() { return confirmada; }
     Collection<Participacion> participantes() { return List.copyOf(inscripciones.values()); }
+    boolean participa(Expedicionario persona) { return inscripciones.containsKey(persona.id()); }
 
     void inscribir(Expedicionario persona) {
         if (confirmada) throw new IllegalStateException("La lista ya está confirmada.");
-        if (inscripciones.containsKey(persona.id())) {
+        if (participa(persona)) {
             throw new IllegalStateException("Esta persona ya figura en la expedición.");
         }
         inscripciones.put(persona.id(), new Participacion(persona));

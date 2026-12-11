@@ -40,6 +40,10 @@ public final class PruebaDominio {
         exigir(antes.get(0).resultado() == Resultado.CIMA, "cima en E01");
         exigir(antes.get(1).resultado() == Resultado.NO_APLICA, "médico");
         exigir(otra.participantes().stream().anyMatch(p -> p.resultado() == Resultado.SIN_CIMA), "aislamiento de E02");
+        exigir(c.cimas(c.montana("MT1")).equals(List.of(c.persona("A01"))), "cimas por montaña");
+        exigir(c.cimas(c.montana("MT2")).isEmpty(), "montaña sin cimas");
+        exigir(c.historial(c.persona("M01")).equals(List.of(e, otra)), "historial del médico");
+        exigir(c.historial(c.persona("A02")).isEmpty(), "historial vacío");
         System.out.println("Pruebas de dominio superadas.");
     }
 }

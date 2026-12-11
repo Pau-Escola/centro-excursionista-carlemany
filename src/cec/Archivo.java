@@ -4,45 +4,37 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 
-// Eventos de consola reproducibles; el fichero solo contiene identificadores del catálogo de prueba.
 final class Archivo {
     private final Path ruta;
-    private final List<String> eventos = new ArrayList<>();
+    private final List<String> ordenes = new ArrayList<>();
     final Centro centro = new Centro();
 
     Archivo(Path ruta) throws IOException {
         this.ruta = ruta;
         if (Files.notExists(ruta)) return;
-        for (String linea : Files.readAllLines(ruta, StandardCharsets.UTF_8)) {
+        for (String orden : Files.readAllLines(ruta, StandardCharsets.UTF_8)) {
             try {
-                aplicar(linea);
-                eventos.add(linea);
+                aplicar(orden);
             } catch (IllegalArgumentException | IllegalStateException e) {
-                throw new IOException("Registro inválido en la línea " + (eventos.size() + 1), e);
+                throw new IOException("Registro inválido: " + orden);
             }
+            ordenes.add(orden);
         }
     }
 
-    String ejecutar(String evento) throws IOException {
-        String respuesta = aplicar(evento);
-        eventos.add(evento);
-        Path temporal = Files.createTempFile(ruta.getParent(), "cec-", ".tmp");
-        try {
-            Files.write(temporal, eventos, StandardCharsets.UTF_8);
-            Files.move(temporal, ruta, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-        } finally {
-            Files.deleteIfExists(temporal);
-        }
+    String ejecutar(String orden) throws IOException {
+        String respuesta = aplicar(orden);
+        ordenes.add(orden);
+        Files.write(ruta, ordenes, StandardCharsets.UTF_8);
         return respuesta;
     }
 
-    private String aplicar(String evento) {
-        String[] p = evento.split(" ", -1);
-        if (p.length < 2) throw new IllegalArgumentException("Falta el identificador de expedición.");
+    private String aplicar(String orden) {
+        String[] p = orden.split(" ");
+        if (p.length < 2) throw new IllegalArgumentException("Orden incompleta. Escribe AYUDA.");
         Expedicion e = centro.expedicion(p[1]);
         if (p[0].equals("ALTA") && p.length == 3) {
             e.inscribir(centro.persona(p[2]));

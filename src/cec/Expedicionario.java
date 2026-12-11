@@ -12,4 +12,5 @@ abstract class Expedicionario {
     String id() { return id; }
     String nombre() { return nombre; }
     abstract Rol rol();
+    abstract boolean puedeHacerCima();
 }
